@@ -1,74 +1,82 @@
 # Reviewing strings for a new release of Mozilla iOS products
 
-Usually, a new release of our iOS products means an update to strings. Like for Android products, mobile developers will land strings in their respective code repositories throughout the release cycle, and automation will export these strings to the localization repository, where they will need to be reviewed by a localization TPM before being exposed to localizers on Pontoon (see [Adding projects](adding_projects.md) for more details on the automation used).
+A new release of our iOS products often means an update to strings. iOS developers land strings in their product repositories throughout the release cycle, and the l10n **automation** imports those strings into the [localization repository](https://github.com/mozilla-l10n/firefoxios-l10n). These downstream imports happen twice a week, Monday and Thursday, using the `standard` update type. The import lands as a PR in the l10n repo, which must be reviewed and merged by a localization TPM to expose the strings to localizers on Pontoon (see [Adding projects](adding_projects.md) for more details on the automation used).
 
-It's also possible to manually trigger a string import (`import_strings.yml`) at any time. To do so, go to the GitHub `Actions` section of the relevant localization iOS repository and run the string import workflow.  Manual string imports are useful in cases when developers land new, time-sensitive strings (like for an upcoming release), when updates or fixes in the code need to be pulled in before the next scheduled import, or in cases where you’d like to use a different criterion (described below).
+It's also possible to **manually** trigger a string import (`import_strings.yml`) from the Github `Actions` section of the repository. Manual string imports are useful when developers land time-sensitive strings (like for an upcoming release), when updates or fixes in the code need to be pulled in before the next scheduled import, or in cases where a different import type could be useful (see below). Manual imports create a PR as normal, and need TPM review as well.
 
-Here are more details on how the automation works ([example](https://github.com/mozilla-l10n/firefoxios-l10n/tree/main/en-US) with Firefox for iOS):
+## Understanding the automation
+Using [Firefox for iOS](https://github.com/mozilla-l10n/firefoxios-l10n/tree/main/en-US) as an example, and assuming the `standard` import type is used, the import happens in two steps:
 
-1. Strings are extracted and saved in an `en-US` XLIFF file.
-2. The updated `en-US` XLIFF is used as a template. For each locale, existing translations are copied over if all these elements match:
+1. Strings are checked by the linter for errors. 
+2. Strings are extracted and saved to the `en-US` XLIFF file (this is the source file Pontoon uses as a template for all target locales).
+3. If the automation detects an existing source string has *changed*, the translations for that string are considered stale, and the automation removes them from all target locale files. 
+
+A string is considered to have changed if any of these elements changes:
    * `id` attribute of `trans-unit`.
    * `original` attribute of `file`.
    * `source` text.
 
-As a consequence, the default update removes translations if:
+As a consequence, the `standard` import removes target translations if:
+* The source text is modified even slightly, or
+* The source string is moved from one file to another in the product repository.
 
-* The source text was changed.
-* The string was moved from one file to another.
+Translations for that string will therefore also disappear from Pontoon, to avoid divergence between the source and target languages.
 
-This is not ideal when the change in the source text is trivial, or the string move is caused by code refactoring. For this reason it’s also possible to invoke [automation manually](https://github.com/mozilla-l10n/firefoxios-l10n/actions/workflows/import_strings.yml) and use a different matching criterion:
+Any **new** or **removed** strings in the `en-US` file are handled by Pontoon, which will add or remove them to the target files accordingly.
 
-* `nofile` will copy translations if the ID and source text match, ignoring the file. This is useful to minimize the impact of code refactoring.
-* `matchid` will ignore both file and source text, copying translations if the ID matches. This is useful for source changes that don’t require invalidating existing translations.
+### Alternative import types
 
-Once new strings have landed from the source repository, or you have manually triggered an import, the PR is reviewed by the localization team — most often by the [T in charge of mobile projects](https://mozilla-hub.atlassian.net/wiki/spaces/FDPDT/pages/183861372/Localization+Intake+Process#Project-Ownership).
+When changes to a source text are trivial, or the string move is caused by code refactoring, translations shouldn't be considered stale. To avoid them getting deleted by the automation, the import can be [triggered manually](https://github.com/mozilla-l10n/firefoxios-l10n/actions/workflows/import_strings.yml) using a different import type: `nofile` or `matchid`.
 
-Note that there is a linter in place that checks reference strings for common errors. When opening a pull request that touches the `en-US` folder, a GitHub workflow is used to identify errors such as misused quotes or ellipsis, and hard-coded brand names. It's possible to add exceptions in the corresponding JSON file (for example [here](https://github.com/mozilla-l10n/firefoxios-l10n/blob/main/.github/scripts/linter_config.json) for Firefox). The linter is also running in the [code repository](https://github.com/mozilla-mobile/firefox-ios/blob/main/.github/workflows/firefox-ios-l10n-linter.yml), for both Firefox and Focus, with their own [exceptions](https://github.com/mozilla-mobile/firefox-ios/tree/main/.github/l10n).
+Both of these types rebuild the locale target files from the updated `en-US` structure, and move the existing translations into them. 
 
-Let’s go over some of the steps needed over time in order to review correctly strings for a new release.
+* `nofile` will copy translations if the `ID` and `source` text match. It ignores any changes to `file`. This is useful to minimize the impact of code refactoring.
+* `matchid` will copy translations if the `ID` alone matches. It ignores changes to both `file` and `source` text. This is useful for source changes that don’t require invalidating existing translations (minor capitalization changes, typo fixes, etc.).
 
-## Reviewing the PR
+### Import checks
 
-A new version of Firefox for iOS is released every week. You can find detailed dates in the [release schedule](https://whattrainisitnow.com/release/?version=nightly#ios-target) (make sure to select the *iOS* tab above the list of milestones). Automation will create pull requests as explained in the section above, in order to land strings for the upcoming release.
+The l10n repo has a linter in place that checks reference strings for common errors. When opening a PR that touches the `en-US` folder, a GitHub workflow is triggered to identify errors such as misused quotes or ellipsis, or hard-coded brand names. It's possible to add exceptions in the corresponding [JSON file](https://github.com/mozilla-l10n/firefoxios-l10n/blob/main/.github/scripts/linter_config.json). The linter also runs on the [product repository side](https://github.com/mozilla-mobile/firefox-ios/blob/main/.github/workflows/firefox-ios-l10n-linter.yml), for both Firefox and Focus, and it allows [exceptions](https://github.com/mozilla-mobile/firefox-ios/tree/main/.github/l10n) there too.
 
-In general, you should try to review the strings landing, and try to localize them in your head: how would you translate them? Would you be able to do it without the app? Is the localization comment clear enough? Let’s consider a past PR, [here](https://github.com/mozilla-l10n/firefoxios-l10n/pull/192).
+## Reviewing the import PR
+A new version of Firefox for iOS is released every week. You can find detailed dates in the [release schedule](https://whattrainisitnow.com/release/?version=nightly#ios-target). Since the l10n team is `CODEOWNER` on the `strings.swift` file in the [iOS repo](https://github.com/mozilla-mobile/firefox-ios/blob/main/.github/CODEOWNERS), the localization TPM for mobile has usually been pinged for review before strings are merged in the product repository, and therefore has evaluated the localizability of strings early in the process.
 
-The first thing you’ll want to do is to examine the changes to the [source string folder](https://github.com/mozilla-l10n/firefoxios-l10n/pull/192/files#diff-6f29eb799be1b575316c0187d69a38fce3c63e27e5a22eb180b338ee177e9cae) (called `templates`).
+During that review TPM usually analyzes:
+* how they would translate the strings, and whether there will be issues when translating into other languages
+* whether the context comments are clear and thorough enough so translators can understand location, meaning and intent
+* whether there are any issues for localization in the way the string is being implemented in the code (lack of pluralization, etc.)
+
+This means that, when the automation PR lands, the TPM is tasked with performing one final check before exposing the strings, to ensure everything looks as expected and there are no surprises.
 
 ### Acceptable changes
 
-Changes to attributes like `tool-version` and `build-num` are expected, they happen every time the version of Xcode changes in automation. Seeing `datatype="plaintext"` move to the end of `file original` is also acceptable, such as [here](https://github.com/mozilla-l10n/firefoxios-l10n/pull/195/files#diff-6f29eb799be1b575316c0187d69a38fce3c63e27e5a22eb180b338ee177e9caeL3529).
+Changes to attributes like `tool-version` and `build-num` are expected, they happen every time the version of Xcode changes. Seeing `datatype="plaintext"` move to the end of `file original` is also acceptable, such as [here](https://github.com/mozilla-l10n/firefoxios-l10n/pull/195/files#diff-6f29eb799be1b575316c0187d69a38fce3c63e27e5a22eb180b338ee177e9caeL3529).
 
-Note that these will not appear as new strings for localizers and they will not need to retranslate them.
+Note that these types of changes have no impact on the string or its translations, and they will not appear as new strings for localizers in Pontoon.
 
-Changes to comments (`<note>`) are irrelevant in terms of string updates, so they’re also OK.
+Changes to comments (`<note>`) are also not considered a string change. They are also normally OK, and should only lead to the string being updated if the change in the note implies a significant change in the meaning of the string.
 
 ### Potentially problematic changes
 
-Then you start scrolling down, confirming if the new strings are clear: the first one you find is `CreditCard.DisplayCard.ExpiresLabel.v115`.
-
-Things to look out for:
-
-* Unclear strings and missing localization comments: the best way to identify them is to translate the strings, only having the string and comment as context (not the entire file, or the associated commit where the string landed). For example: is the word used both a noun and a verb in English? Is the ID clear enough to give context (e.g. `buttonLabel`)?
-* String changes without new IDs. IDs in XLIFF files are stored in the `trans-unit` attribute; for example, the ID of [this string](https://github.com/mozilla-l10n/firefoxios-l10n/pull/192/files#diff-6f29eb799be1b575316c0187d69a38fce3c63e27e5a22eb180b338ee177e9caeR3201) is `CreditCard.DisplayCard.ExpiresLabel.v115`.
+* String changes without a new `ID`. IDs in XLIFF files are stored in the `trans-unit` attribute; for example, the ID of [this string](https://github.com/mozilla-l10n/firefoxios-l10n/pull/192/files#diff-6f29eb799be1b575316c0187d69a38fce3c63e27e5a22eb180b338ee177e9caeR3201) is `CreditCard.DisplayCard.ExpiresLabel.v115`.
 * Other general [localization issues](https://mozilla-l10n.github.io/documentation/localization/dev_best_practices.html).
 
-### Quickly review other locales
+### Changes to target locales
 
-Once you’ve checked `templates`, you can pick at least one other locale and see what changes, as you can see [for example here](https://github.com/mozilla-l10n/firefoxios-l10n/pull/192/files#diff-220a1dc4ddc01bbae6a176ba4122aa644042181c78a638b052f45462b758ca6f). Checking another locale helps to easily spot if there are any file removals that might be deleting entire sections of existing translations.
+Although most PRs only make changes to the source `en-US` locale, changes to source strings, and running the import in `nofile` or `matchid` can mean changes to target locale files will appear in the PR. [Here](https://github.com/mozilla-l10n/firefoxios-l10n/pull/192/files#diff-220a1dc4ddc01bbae6a176ba4122aa644042181c78a638b052f45462b758ca6f) is an example.
 
-Any time you are unsure about deletions, pinging an iOS developer is recommended.
+Whenever changes appear in locale files, it is important to spot check them to ensure there are no surprises or unexpected modifications.
 
-### How to find the commit introducing a change
+Any time you are unsure about deletions, pinging the iOS developer who authored the change is recommended. 
 
-You may also need to identify the commit that introduced a string in order to contact the developer who added it, so they can make the necessary fix. The following section explains how to find that commit.
+### Finding a commit and author
+
+You will need to identify the commit that introduced a string in order to contact the developer who added it, so they can make the necessary fix. The following section explains how to find that commit.
 
 Let’s consider an example of new strings for Firefox for iOS, with [this past PR](https://github.com/mozilla-l10n/firefoxios-l10n/pull/192).
 
 The ID is `CreditCard.DisplayCard.ExpiresLabel.v115`, the label `Expires`. Imagine there is no localization comment there, you will want to know which GitHub PR introduced this string, and who was the author.
 
-Currently, the only strings that can not have localization comments are strings that are located in `InfoPlist.strings` and `Info.plist` \- see [Bug 1277515](https://bugzilla.mozilla.org/show_bug.cgi?id=1277515) for more details. Otherwise, strings should always have localization comments.
+Currently, the only strings with no localization comments are strings located in `InfoPlist.strings` and `Info.plist` \- see [Bug 1277515](https://bugzilla.mozilla.org/show_bug.cgi?id=1277515) for more details. Otherwise, strings should always have localization comments.
 
 First open the [code repository page](https://github.com/mozilla-mobile/firefox-ios). Then use the search box at the top, searching for the [string ID (or the string)](https://github.com/search?q=repo%3Amozilla-mobile%2Ffirefox-ios%20CreditCard.DisplayCard.ExpiresLabel.v115&type=code). To the left, filter by `Pull Requests`. This should bring you to the Pull Request where the string was introduced, as well as the author of the string.
 
@@ -76,12 +84,10 @@ If there are no PRs associated with the string, instead click on the search resu
 
 If the search doesn't return the expected string (which is common), you can manually locate it in the `/Strings.swift` file ([example](https://github.com/mozilla-mobile/firefox-ios/blob/main/firefox-ios/Shared/Strings.swift) with Firefox for iOS), and click `Blame` on the top left.
 
-You can then CC directly the author of the string in the new strings PR that arrived in the `mozilla-l10n` repository, and ask for a fix there.
+You can then contact the author or tag them in either the original source PR, or the new strings PR, to explain the issue and request a fix.
 
-## Wrapping up your work
+## Wrapping up the review
 
-So you’ve reviewed the strings, and the PR looks good — this means you can now merge the PR so the strings get exposed in Pontoon.
+When import PRs look clean and strings look ready for exposure to localizers, you can approve the PR and then merge it.
 
-The Pontoon project ([here for Firefox for iOS](https://pontoon.mozilla.org/projects/firefox-for-ios/) and [here for Focus for iOS](https://pontoon.mozilla.org/projects/focus-for-ios/)) should get the new strings automatically after a few minutes, but it’s always a good idea to double-check just in case. You can also manually [force sync](https://pontoon.mozilla.org/sync/) the project.
-
-One last thing is to not forget to update the localization completion deadline under Pontoon resources for each product.
+The Pontoon projects ([here for Firefox for iOS](https://pontoon.mozilla.org/projects/firefox-for-ios/) and [here for Focus for iOS](https://pontoon.mozilla.org/projects/focus-for-ios/)) should get the new strings automatically after a few minutes, but it’s always a good idea to double-check all strings land and they look as expected. You can also manually [force sync](https://pontoon.mozilla.org/sync/) the project.
