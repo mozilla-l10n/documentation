@@ -16,7 +16,7 @@ TaskCluster is used to import translations and TOML files to the [`autoland`](ht
 
 ![Android automation](../../assets/images/android/android_automation.png)
 
-On the `android-l10n` repository side, you will need to set up [automation](https://github.com/mozilla-l10n/android-l10n/tree/main/.github/workflows) to import strings and TOML files from the code repository. This automation will be responsible for creating all needed files in the repository. You may need to sync up with a [localization TPM]([url](https://mozilla-hub.atlassian.net/wiki/spaces/FDPDT/pages/183861372/Localization+Intake+Process#Project-Ownership)) to set this up.
+On the `android-l10n` repository side, you will need to set up [automation](https://github.com/mozilla-l10n/android-l10n/tree/main/.github/workflows) to import strings and TOML files from the code repository. This automation will be responsible for creating all needed files in the repository. You may need to sync up with a [localization TPM](https://mozilla-hub.atlassian.net/wiki/spaces/FDPDT/pages/183861372/Localization+Intake+Process#Project-Ownership) to set this up.
 
 Once automation is in place, it will automatically extract new English strings and configurations from the code repository. It should also be possible to invoke automation [manually](https://github.com/mozilla-l10n/android-l10n/actions).
 
