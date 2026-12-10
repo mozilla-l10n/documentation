@@ -2,7 +2,7 @@
 
 This document includes a series of frequently asked questions about Firefox mobile localization across platforms. While it is primarily intended for developers, it also provides valuable context for product managers and technical program managers.
 
-If you don't see your question addressed here, check also the main [Firefox L10n FAQ](../firefox_desktop/firefox_l10n_faqs.md) or read up on [best practices for developers](../../localization/dev_best_practices.md). You’re also welcome to file an [issue](https://github.com/mozilla-l10n/documentation/issues) so we can add adress your question and add it to this FAQ.
+If you don't see your question addressed here, check also the main [Firefox L10n FAQ](../firefox_desktop/firefox_l10n_faqs.md) or read up on [best practices for developers](../../localization/dev_best_practices.md). You’re also welcome to file an [issue](https://github.com/mozilla-l10n/documentation/issues) so we can address your question and add it to this FAQ.
 
 <!-- toc -->
 

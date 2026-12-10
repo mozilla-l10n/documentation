@@ -4,7 +4,7 @@ Follow the steps below to add new projects to [android-l10n](https://github.com/
 
 ## Setting up the project in source and l10n repositories
 
-Before anything else, check that the new project is properly set up for localization by following the directions in [here](https://pontoon.mozilla.org/docs/admin/adding-new-project/). Once the new project exists in its corresponding source repository and follows the guidelines above, it can be added to the `android-l10n` repository.
+Before anything else, check that the new project is properly set up for localization by following [these directions](https://pontoon.mozilla.org/docs/admin/adding-new-project/). Once the new project exists in its corresponding source repository and follows the guidelines above, it can be added to the `android-l10n` repository.
 
 Android developers need to create a TOML file in their code directory and under its corresponding project folder ([example for fenix](https://github.com/mozilla-firefox/firefox/blob/main/mobile/android/fenix/l10n.toml)), as well as the file containing the source strings in `res/values/strings.xml` ([example for fenix](https://github.com/mozilla-firefox/firefox/blob/main/mobile/android/fenix/app/src/main/res/values/strings.xml)). The `mobile/android` directory in `mozilla-firefox` contains all [current Android projects](https://github.com/mozilla-firefox/firefox/tree/main/mobile/android).
 
