@@ -2,7 +2,7 @@
 
 This document includes a series of frequently asked questions about Firefox mobile localization across platforms. While it is primarily intended for developers, it also provides valuable context for product managers and technical program managers.
 
-If you don't see your question addressed here, check also the main [Firefox L10n FAQ](../firefox_desktop/firefox_l10n_faqs.md) or browser our Developer best practices [documentation](../../localization/dev_best_practices.md). You’re also welcome to file an [issue](https://github.com/mozilla-l10n/documentation/issues) so we can add your question to this FAQ.
+If you don't see your question addressed here, check also the main [Firefox L10n FAQ](../firefox_desktop/firefox_l10n_faqs.md) or read up on [best practices for developers](../../localization/dev_best_practices.md). You’re also welcome to file an [issue](https://github.com/mozilla-l10n/documentation/issues) so we can add adress your question and add it to this FAQ.
 
 <!-- toc -->
 
@@ -36,7 +36,7 @@ Ideally, you honored the [Herald rule](https://phabricator.services.mozilla.com/
 
 Once the strings have landed in the localization repository, the localization TPM for mobile reviews the strings one more time. If no issues are detected, the TPM merges the pull request so strings are exposed in Pontoon. This review process usually adds an extra 24h.
 
-Once the strings are exposed in [Pontoon](https://pontoon.mozilla.org/), localizers can technically begin working on them right away. It will take at least 24h for translations to be imported back into the source repository and included in the next build. However, since our contributors are volunteers spread across the globe, it's important to keep in mind that their rhythyms and timelines vary widely. While many locales are active and responsive, we can’t always expect full localization coverage for every release, and we aim to give localizers at least **two weeks** to translate strings for an upcoming release.
+Once the strings are exposed in [Pontoon](https://pontoon.mozilla.org/), localizers can technically begin working on them right away. It will take at least 24h for translations to be imported back into the source repository and included in the next build. However, since our contributors are volunteers spread across the globe, it's important to keep in mind that their rhythms and timelines vary widely. While many locales are active and responsive, we can’t always expect full localization coverage for every release, and we aim to give localizers at least **two weeks** to translate strings for an upcoming release.
 
 So, in total, the shortest amount of time required for a round trip is 96 business hours, but the normal amount of time that we expect and bake into every release is around 17 days.
 
@@ -44,13 +44,13 @@ So, in total, the shortest amount of time required for a round trip is 96 busine
 
 There is an [automation](https://github.com/mozilla-l10n/firefoxios-l10n/blob/main/.github/workflows/import_strings.yml) running every Monday and Thursday to import strings from the source repository into the l10n repository (although it can also be triggered manually). That means that it usually takes around 48 business hours for your strings to appear in the l10n repo and the longest it will take is 96h.
 
-Ideally, you honored the [CODEOWNERS flag](https://github.com/mozilla-mobile/firefox-ios/blob/main/.github/CODEOWNERS), and the strings you landed where reviewed and approved by a member of the [@mozilla-mobile/firefox-ios-l10n](https://github.com/orgs/mozilla-l10n/teams/l10n-mobile) team before you merged your PR. This usually makes the rest of the process straightforward and avoids delays due to back-and-forth.
+Ideally, you honored the [CODEOWNERS flag](https://github.com/mozilla-mobile/firefox-ios/blob/main/.github/CODEOWNERS), and the strings you landed were reviewed and approved by a member of the [@mozilla-mobile/firefox-ios-l10n](https://github.com/orgs/mozilla-mobile/teams/firefox-ios-l10n) team before you merged your PR. This usually makes the rest of the process straightforward and avoids delays due to back-and-forth.
 
 Once the strings have landed in the localization repository, the localization TPM for mobile reviews the strings one more time. If no issues are detected, the TPM merges the pull request so strings are exposed in Pontoon. This review process usually adds an extra 24h.
 
-Once the strings are exposed in [Pontoon](https://pontoon.mozilla.org/), localizers can technically begin working on them right away. It will take at least 24h for translations to be imported back into the l10n repo and the source repository. The import back to source usually happens on the day [version branches are created](https://whattrainisitnow.com/release/?version=nightly#ios-target). However, since our contributors are volunteers spread across the globe, it's important to keep in mind that their rhythyms and timelines vary widely. While many locales are active and responsive, we can’t always expect full localization coverage for every release, and we aim to give localizers at least two weeks to translate strings for an upcoming release.
+Once the strings are exposed in [Pontoon](https://pontoon.mozilla.org/), localizers can technically begin working on them right away. It will take at least 24h for translations to be imported back into the l10n repo and the source repository. The import back to source usually happens on the day [version branches are created](https://whattrainisitnow.com/release/?version=nightly#ios-target). However, since our contributors are volunteers spread across the globe, it's important to keep in mind that their rhythms and timelines vary widely. While many locales are active and responsive, we can’t always expect full localization coverage for every release, and we aim to give localizers at least **two weeks** to translate strings for an upcoming release.
 
-The upstream automation will import localizations back to the source repository every Thursday for ([Firefox for iOS](https://github.com/mozilla-mobile/firefox-ios/blob/main/.github/workflows/firefox-ios-import-strings.yml) and every Monday for [Focus for iOS](https://github.com/mozilla-mobile/firefox-ios/blob/main/.github/workflows/focus-ios-import-strings.yml) for Focus for iOS). The upstream import can also be triggered manually, and is usually done right before a new [version branch is created](https://whattrainisitnow.com/release/?version=nightly#ios-target).
+The upstream automation will import localizations back to the source repository every Thursday for [Firefox for iOS](https://github.com/mozilla-mobile/firefox-ios/blob/main/.github/workflows/firefox-ios-import-strings.yml) and every Monday for [Focus for iOS](https://github.com/mozilla-mobile/firefox-ios/blob/main/.github/workflows/focus-ios-import-strings.yml). The upstream import can also be triggered manually, and is usually done right before a new [version branch is created](https://whattrainisitnow.com/release/?version=nightly#ios-target).
 
 So, in total, the shortest amount of time required for a round trip is 96 business hours, but the normal amount of time that we expect and bake into every release is around 17 days.
 
@@ -121,11 +121,11 @@ We don’t usually hardcode brand names, but this can happen in some edge cases.
 
 Hardcoding brand names in strings can cause problems in case the brand name changes. Instead, developers should use placeholders and replace them at run-time with the expected brand name. This makes it easier to update them in one place and keeps string files cleaner and more flexible for translation workflows. Among other things, it allows forks and repackaged versions of Firefox to use their own branding without editing hundreds of strings, and losing existing translations.
 
-One reason to use hardcoded brand names is when you always want the text to mention that specific brand name, e.g. Mozilla or Firefox. One example is telemetry, as shown in this [issue](https://github.com/mozilla-l10n/focusios-l10n/pull/119#discussion_r1919628152): if telemetry is enabled, the data is always sent to Mozilla, not to a fork’s third-part vendor.
+One reason to use hardcoded brand names is when you always want the text to mention that specific brand name, e.g. Mozilla or Firefox. One example is telemetry, as shown in this [issue](https://github.com/mozilla-l10n/focusios-l10n/pull/119#discussion_r1919628152): if telemetry is enabled, the data is always sent to Mozilla, not to a fork’s third-party vendor.
 
 ### When do I have to use a different ID when updating existing strings?
 
-[This document](../../localization/making_string_changes.md#general-guidelines) explains in details why and when it is necessary to use new string IDs when updating existing strings. As a general guideline:
+[This document](../../localization/making_string_changes.md#general-guidelines) explains in detail why and when it is necessary to use new string IDs when updating existing strings. As a general guideline:
 
 * If you are changing a string such that its **meaning has changed**, you must update the string ID. That will force retranslation in Pontoon across all locales.
 * If your changes are relevant only for English — for example, to correct a typographical error or to make capitalization consistent — then there is generally no need to update the string ID.
