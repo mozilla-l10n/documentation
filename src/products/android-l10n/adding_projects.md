@@ -4,7 +4,7 @@ Follow the steps below to add new projects to [android-l10n](https://github.com/
 
 ## Setting up the project in source and l10n repositories
 
-Before anything happens, check that the new project is properly localizable by following the directions in [this section](https://pontoon.mozilla.org/docs/admin/adding-new-project/). Once the new project exists in its corresponding source repository and is ready, it can then be added to the `android-l10n` repository.
+Before anything else, check that the new project is properly set up for localization by following [these directions](https://pontoon.mozilla.org/docs/admin/adding-new-project/). Once the new project exists in its corresponding source repository and follows the guidelines above, it can be added to the `android-l10n` repository.
 
 Android developers need to create a TOML file in their code directory and under its corresponding project folder ([example for fenix](https://github.com/mozilla-firefox/firefox/blob/main/mobile/android/fenix/l10n.toml)), as well as the file containing the source strings in `res/values/strings.xml` ([example for fenix](https://github.com/mozilla-firefox/firefox/blob/main/mobile/android/fenix/app/src/main/res/values/strings.xml)). The `mobile/android` directory in `mozilla-firefox` contains all [current Android projects](https://github.com/mozilla-firefox/firefox/tree/main/mobile/android).
 
@@ -16,9 +16,9 @@ TaskCluster is used to import translations and TOML files to the [`autoland`](ht
 
 ![Android automation](../../assets/images/android/android_automation.png)
 
-On the `android-l10n` repository side, you will need to set up [automation](https://github.com/mozilla-l10n/android-l10n/tree/main/.github/workflows) to import strings and TOML files from the code repository. This automation will be responsible for creating all needed files in the repository. You may need to sync up with a [localization TPM]([url](https://mozilla-hub.atlassian.net/wiki/spaces/FDPDT/pages/183861372/Localization+Intake+Process#Project-Ownership)) to set this up.
+On the `android-l10n` repository side, you will need to set up an [automation](https://github.com/mozilla-l10n/android-l10n/tree/main/.github/workflows) to import strings and TOML files from the code repository. This automation will be responsible for creating required files in the repository. You may need to sync up with a [localization TPM](https://mozilla-hub.atlassian.net/wiki/spaces/FDPDT/pages/183861372/Localization+Intake+Process#Project-Ownership) to set this up.
 
-Once automation is in place, it will automatically extract new English strings and configurations from the code repository. It should also be possible to invoke automation [manually](https://github.com/mozilla-l10n/android-l10n/actions).
+Once the automation is in place, it will automatically import new English strings and configurations from the code repository. It should also be possible to trigger the import [manually](https://github.com/mozilla-l10n/android-l10n/actions).
 
 ## Add and manage the project in Pontoon
 

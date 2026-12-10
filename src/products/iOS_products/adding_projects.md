@@ -4,22 +4,22 @@ We will go over the steps to set up a new iOS project, using current iOS project
 
 ## Setting up the project in source and l10n repositories
 
-Before anything happens, check that the new project is properly localizable by following the directions in [this section](https://pontoon.mozilla.org/docs/admin/adding-new-project/).
+Before anything else, check that the new project is properly set up for localization by following [these directions](https://pontoon.mozilla.org/docs/admin/adding-new-project/).
 
-Note that the existing iOS projects — Firefox for iOS and Focus for iOS — share the same [source repository](https://github.com/mozilla-mobile/firefox-ios) as they have a significant amount of common code.
+Note that the existing iOS projects (Firefox for iOS and Focus for iOS) share a [source repository](https://github.com/mozilla-mobile/firefox-ios) as they have a significant amount of common code.
 
 ### Steps to set up a new project
 
-A new repository should be created within the [mozilla-l10n](https://github.com/mozilla-l10n/) GitHub organization, and should be named according to the new iOS project. It will contain locale folders for all latest localized files in .xliff format, as well as the project’s corresponding scripts and workflows (under a `.github` folder). Here are some examples in the [Firefox for iOS](https://github.com/mozilla-l10n/firefoxios-l10n) and [Focus for iOS](https://github.com/mozilla-l10n/focusios-l10n) repositories.
+A new repository should be created within the [mozilla-l10n](https://github.com/mozilla-l10n/) GitHub organization, and should be named to match the new iOS project. It will contain locale folders for all latest localized files in .xliff format, as well as the project’s corresponding scripts and workflows (under a `.github` folder). You can use the [Firefox for iOS](https://github.com/mozilla-l10n/firefoxios-l10n) and [Focus for iOS](https://github.com/mozilla-l10n/focusios-l10n) localization repositories as examples.
 
-The first step is to make sure we can extract and use strings in an XLIFF file. For this, iOS developers need to write localizable swift code in Xcode, following iOS development practices.
+The first step is to make sure we can extract strings into a usable XLIFF file. For this, iOS developers need to write localizable swift code in Xcode, following iOS development practices.
 
-A GitHub workflow (see examples for [Firefox](https://github.com/mozilla-l10n/firefoxios-l10n/blob/main/.github/workflows/import_strings.yml) and [Focus](https://github.com/mozilla-l10n/focusios-l10n/blob/main/.github/workflows/import_strings.yml)) should be used to extract en-US strings from the code repository, clean up files, and expose them to all locales. In order to provide more autonomy, the workflow to extract strings should run on a regular schedule, but it should also be possible to execute it manually, like it happens for Firefox or Focus. Coordinate with the [localization TPM for mobile](https://mozilla-hub.atlassian.net/wiki/spaces/FDPDT/pages/183861372/Localization+Intake+Process#Project-Ownership) to set this up.
+A GitHub workflow (see examples for [Firefox](https://github.com/mozilla-l10n/firefoxios-l10n/blob/main/.github/workflows/import_strings.yml) and [Focus](https://github.com/mozilla-l10n/focusios-l10n/blob/main/.github/workflows/import_strings.yml)) should be used to extract `en-US` strings from the code repository, clean up files, and expose them to all locales. To ensure autonomy, the workflow should be automated to run on a regular schedule, while also allowing for manual triggering, similar to Firefox or Focus. Coordinate with the [localization TPM for mobile](https://mozilla-hub.atlassian.net/wiki/spaces/FDPDT/pages/183861372/Localization+Intake+Process#Project-Ownership) to set this up.
 
-You can now enable the new project in Pontoon (see [instructions for adding new projects](https://pontoon.mozilla.org/docs/admin/adding-new-project/)).
+You can now [enable the new project in Pontoon](https://pontoon.mozilla.org/docs/admin/adding-new-project/).
 
 Going forward, remember to update the localization completion deadline under Pontoon resources. For existing iOS projects, the deadline falls one day before the *Release Candidate* date of the current [Beta version](https://whattrainisitnow.com/release/?version=beta). They follow the same two-week release cycle as other Firefox browsers, so these deadlines must be updated regularly. When setting up a new project, confirm what type of release cycle it will follow. To update, navigate to the [Pontoon admin](https://pontoon.mozilla.org/admin/) page, select your project, and update the *Target date*.
 
 When a new project is added and announced, you typically reach out to localizers on existing communication channels, so they can opt in for their locale (see [Updating locales](updating_locales.md) for more info).
 
-Note that to remove existing projects, all you have to do is archive the repository under the `mozilla-l10n` organization. You will also have to remove the project from the Pontoon admin interface (example for [Firefox for iOS](https://pontoon.mozilla.org/admin/projects/firefox-for-ios/)).
+Note that to remove existing projects, all you have to do is archive the repository under the `mozilla-l10n` organization and remove the project from the [Pontoon admin interface](https://pontoon.mozilla.org/admin/).
