@@ -5,11 +5,12 @@ A new release of our iOS products often means an update to strings. iOS develope
 It's also possible to **manually** trigger a string import (`import_strings.yml`) from the Github `Actions` section of the repository. Manual string imports are useful when developers land time-sensitive strings (like for an upcoming release), when updates or fixes in the code need to be pulled in before the next scheduled import, or in cases where a different import type could be useful (see below). Manual imports create a PR as normal, and need TPM review as well.
 
 ## Understanding the automation
+
 Using [Firefox for iOS](https://github.com/mozilla-l10n/firefoxios-l10n/tree/main/en-US) as an example, and assuming the `standard` import type is used, the import happens in two steps:
 
-1. Strings are checked by the linter for errors. 
+1. Strings are checked by the linter for errors.
 2. Strings are extracted and saved to the `en-US` XLIFF file (this is the source file Pontoon uses as a template for all target locales).
-3. If the automation detects an existing source string has *changed*, the translations for that string are considered stale, and the automation removes them from all target locale files. 
+3. If the automation detects an existing source string has *changed*, the translations for that string are considered stale, and the automation removes them from all target locale files.
 
 A string is considered to have changed if any of these elements changes:
    * `id` attribute of `trans-unit`.
@@ -28,7 +29,7 @@ Any **new** or **removed** strings in the `en-US` file are handled by Pontoon, w
 
 When changes to a source text are trivial, or the string move is caused by code refactoring, translations shouldn't be considered stale. To avoid them getting deleted by the automation, the import can be [triggered manually](https://github.com/mozilla-l10n/firefoxios-l10n/actions/workflows/import_strings.yml) using a different import type: `nofile` or `matchid`.
 
-Both of these types rebuild the locale target files from the updated `en-US` structure, and move the existing translations into them. 
+Both of these types rebuild the locale target files from the updated `en-US` structure, and move the existing translations into them.
 
 * `nofile` will copy translations if the `ID` and `source` text match. It ignores any changes to `file`. This is useful to minimize the impact of code refactoring.
 * `matchid` will copy translations if the `ID` alone matches. It ignores changes to both `file` and `source` text. This is useful for source changes that don’t require invalidating existing translations (minor capitalization changes, typo fixes, etc.).
@@ -38,6 +39,7 @@ Both of these types rebuild the locale target files from the updated `en-US` str
 The l10n repo has a linter in place that checks reference strings for common errors. When opening a PR that touches the `en-US` folder, a GitHub workflow is triggered to identify errors such as misused quotes or ellipsis, or hard-coded brand names. It's possible to add exceptions in the corresponding [JSON file](https://github.com/mozilla-l10n/firefoxios-l10n/blob/main/.github/scripts/linter_config.json). The linter also runs on the [product repository side](https://github.com/mozilla-mobile/firefox-ios/blob/main/.github/workflows/firefox-ios-l10n-linter.yml), for both Firefox and Focus, and it allows [exceptions](https://github.com/mozilla-mobile/firefox-ios/tree/main/.github/l10n) there too.
 
 ## Reviewing the import PR
+
 A new version of Firefox for iOS is released every week. You can find detailed dates in the [release schedule](https://whattrainisitnow.com/release/?version=nightly#ios-target). Since the l10n team is `CODEOWNER` on the `strings.swift` file in the [iOS repo](https://github.com/mozilla-mobile/firefox-ios/blob/main/.github/CODEOWNERS), the localization TPM for mobile has usually been pinged for review before strings are merged in the product repository, and therefore has evaluated the localizability of strings early in the process.
 
 During that review TPM usually analyzes:
@@ -66,7 +68,7 @@ Although most PRs only make changes to the source `en-US` locale, changes to sou
 
 Whenever changes appear in locale files, it is important to spot check them to ensure there are no surprises or unexpected modifications.
 
-Any time you are unsure about deletions, pinging the iOS developer who authored the change is recommended. 
+Any time you are unsure about deletions, pinging the iOS developer who authored the change is recommended.
 
 ### Finding a commit and author
 

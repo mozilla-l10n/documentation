@@ -29,6 +29,7 @@ Unlike [Firefox desktop](../firefox_desktop/firefox_l10n_faqs.md#how-can-users-g
 A lot of steps happen between a dev landing the strings and the translations being available. Here is a happy-path breakdown of the phases and time required depending on the project:
 
 #### Android
+
 There is an [automation](https://github.com/mozilla-l10n/android-l10n/blob/main/.github/workflows/update_fenix.yaml) running every Monday, Wednesday and Friday to import strings from the source repository into the l10n repository (although it can also be triggered manually). That means it usually takes around 48 business hours for your strings to appear in the l10n repo, and the longest it will take is 72h.
 
 Ideally, you honored the [Herald rule](https://phabricator.services.mozilla.com/H478), and the strings you landed were reviewed and approved by a member of the [android-l10n-reviewers](https://phabricator.services.mozilla.com/tag/android-l10n-reviewers/) group before you landed your Phabricator patch. This usually makes the rest of the process straightforward and avoids delays due to back-and-forth.
@@ -52,7 +53,6 @@ Once the strings are exposed in [Pontoon](https://pontoon.mozilla.org/), localiz
 The upstream automation will import localizations back to the source repository every Thursday for ([Firefox for iOS](https://github.com/mozilla-mobile/firefox-ios/blob/main/.github/workflows/firefox-ios-import-strings.yml) and every Monday for [Focus for iOS](https://github.com/mozilla-mobile/firefox-ios/blob/main/.github/workflows/focus-ios-import-strings.yml) for Focus for iOS). The upstream import can also be triggered manually, and is usually done right before a new [version branch is created](https://whattrainisitnow.com/release/?version=nightly#ios-target).
 
 So, in total, the shortest amount of time required for a round trip is 96 business hours, but the normal amount of time that we expect and bake into every release is around 17 days.
-
 
 ### Can I uplift a patch to Beta or Release?
 
