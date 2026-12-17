@@ -30,7 +30,7 @@ A lot of steps happen between a dev landing the strings and the translations bei
 
 #### Android
 
-There is an [automation](https://github.com/mozilla-l10n/android-l10n/blob/main/.github/workflows/update_fenix.yaml) running every Monday, Wednesday and Friday to import strings from the source repository into the l10n repository (although it can also be triggered manually). That means it usually takes around 48 business hours for your strings to appear in the l10n repo, and the longest it will take is 72h.
+There is [automation](https://github.com/mozilla-l10n/android-l10n/blob/main/.github/workflows/update_fenix.yaml) running every Monday, Wednesday and Friday to import strings from the source repository into the l10n repository (although it can also be triggered manually). That means it usually takes around 48 business hours for your strings to appear in the l10n repo, and the longest it will take is 72h.
 
 Ideally, you honored the [Herald rule](https://phabricator.services.mozilla.com/H478), and the strings you landed were reviewed and approved by a member of the [android-l10n-reviewers](https://phabricator.services.mozilla.com/tag/android-l10n-reviewers/) group before you landed your Phabricator patch. This usually makes the rest of the process straightforward and avoids delays due to back-and-forth.
 
@@ -42,7 +42,7 @@ So, in total, the shortest amount of time required for a round trip is 96 busine
 
 #### iOS
 
-There is an [automation](https://github.com/mozilla-l10n/firefoxios-l10n/blob/main/.github/workflows/import_strings.yml) running every Monday and Thursday to import strings from the source repository into the l10n repository (although it can also be triggered manually). That means that it usually takes around 48 business hours for your strings to appear in the l10n repo and the longest it will take is 96h.
+There is [automation](https://github.com/mozilla-l10n/firefoxios-l10n/blob/main/.github/workflows/import_strings.yml) running every Monday and Thursday to import strings from the source repository into the l10n repository (although it can also be triggered manually). That means that it usually takes around 48 business hours for your strings to appear in the l10n repo and the longest it will take is 96h.
 
 Ideally, you honored the [CODEOWNERS flag](https://github.com/mozilla-mobile/firefox-ios/blob/main/.github/CODEOWNERS), and the strings you landed were reviewed and approved by a member of the [@mozilla-mobile/firefox-ios-l10n](https://github.com/orgs/mozilla-mobile/teams/firefox-ios-l10n) team before you merged your PR. This usually makes the rest of the process straightforward and avoids delays due to back-and-forth.
 
