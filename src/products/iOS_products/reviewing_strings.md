@@ -46,9 +46,9 @@ Both of these types rebuild the locale target files from the updated `en-US` str
 Since the l10n team is `CODEOWNER` on the `strings.swift` file in the [iOS repo](https://github.com/mozilla-mobile/firefox-ios/blob/main/.github/CODEOWNERS), the localization TPM for mobile has usually been pinged for review before strings are merged in the product repository, and therefore has evaluated the localizability of strings early in the process.
 
 During that first review, the TPM usually analyzes:
-* how they would translate the strings, and whether they anticipate any issues when translating into other languages
-* whether the context comments are clear and thorough enough so translators can easily understand location, meaning and intent of the string
-* whether there are any issues for localization in the way the string is being implemented in the code (lack of pluralization, etc.)
+* How they would translate the strings, and whether they anticipate any issues when translating into other languages.
+* Whether the context comments are clear and thorough enough so translators can easily understand location, meaning and intent of the string.
+* Whether there are any issues for localization in the way the string is being implemented in the code (lack of pluralization, etc.).
 
 This means that, when the automation PR lands, the TPM is tasked with performing one final check before exposing the strings, to ensure everything looks as expected and there are no surprises. Any strings that appear in the PR that the TPM has not previously approved should be reviewed thoroughly.
 
