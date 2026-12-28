@@ -43,7 +43,7 @@ Both of these types rebuild the locale target files from the updated `en-US` str
 
 ## Reviewing the import PR
 
-Since the l10n team is `CODEOWNER` on the `strings.swift` file in the [iOS repo](https://github.com/mozilla-mobile/firefox-ios/blob/main/.github/CODEOWNERS), the localization TPM for mobile has usually been pinged for review before strings are merged in the product repository, and therefore has evaluated the localizability of strings early in the process.
+Since the l10n team is `CODEOWNER` on the `Strings.swift` file in the [iOS repo](https://github.com/mozilla-mobile/firefox-ios/blob/main/.github/CODEOWNERS), the localization TPM for mobile has usually been pinged for review before strings are merged in the product repository, and therefore has evaluated the localizability of strings early in the process.
 
 During that first review, the TPM usually analyzes:
 * How they would translate the strings, and whether they anticipate any issues when translating into other languages.
