@@ -1,10 +1,30 @@
-# Reviewing strings for a new release of Mozilla iOS products
+# Reviewing strings for iOS products
 
-A new version of Firefox for iOS is [released every week](https://whattrainisitnow.com/release/?version=nightly#ios-target). A new release of our iOS products often means an update to strings. iOS developers land strings in their product repositories throughout the release cycle, and an l10n **automation** imports those strings into the [localization repository](https://github.com/mozilla-l10n/firefoxios-l10n). These downstream imports happen twice a week, Monday and Thursday, and are run using the `standard` update type. The import lands as a PR in the l10n repo, which must be **reviewed and merged** by a localization TPM to expose the strings to localizers in Pontoon (see [Adding projects](adding_projects.md) for more details on the automation used).
+A new version of Firefox for iOS is [released every week](https://whattrainisitnow.com/release/?version=nightly#ios-target). A new release of Mozilla’s iOS products often means an update to strings. iOS developers land strings in the [mozilla-mobile/firefox-ios](https://github.com/mozilla-mobile/firefox-ios) repository throughout the release cycle, as part of Pull Requests that often include additional code changes to other files. Members of the Localization team are automatically requested for review on PRs that include string changes, using the [Firefox iOS l10n GitHub team](https://github.com/orgs/mozilla-mobile/teams/firefox-ios-l10n). While the [localization TPM for mobile]([url](https://mozilla-hub.atlassian.net/wiki/spaces/FDPDT/pages/183861372/Localization+Intake+Process#Project-Ownership)) is primarily responsible for reviewing, the group setup allows other members to step in and assist as needed.
 
-It's also possible to **manually** trigger a string import (`import_strings.yml`) from the GitHub `Actions` section of the repository. Manual string imports are useful when developers land time-sensitive strings (like for an upcoming release), when updates or fixes in the code need to be pulled in before the next scheduled import, or in cases where a different import type could be useful (see [other types below](#alternative-import-types)). Manual imports create a PR as normal, and need TPM review as well.
+L10N Review is enforced through the `CODEOWNERS` file on the `Strings.swift` file in the [iOS repo](https://github.com/mozilla-mobile/firefox-ios/blob/main/.github/CODEOWNERS):
 
-## Import workflow
+* GitHub assigns the `@mozilla-mobile/firefox-ios-l10n` team for review.
+* The reviewer team is assigned on all PRs touching `/firefox-ios/Shared/Strings.swift`
+* The team can be removed from review, and is not blocking (i.e. a PR with string changes can be merged without l10n approval).
+* Members of the team are automatically notified when the team is tagged.
+
+## Reviewing strings in the source repository
+
+### Github
+
+[] TODO: Find example PR and walk reader through it
+
+#### Acceptable changes
+
+[] TODO: Mimic style and examples for Android
+
+
+## Downstream import workflow
+
+Once a PR is merged, L10n **automations** import new or changed strings from the source repo into the localization repositories for [Firefox for iOS](https://github.com/mozilla-l10n/firefoxios-l10n) and [Focus for iOS](https://github.com/mozilla-l10n/focusios-l10n). These downstream imports are scheduled twice a week for Firefox (Monday and Thursday) and once a week for Focus (Tuesday), and are run using the `standard` update type. The import lands as a PR in the corresponding l10n repo, automatically flagging the [l10n-mobile team](https://github.com/orgs/mozilla-l10n/teams/l10n-mobile) for review. The PR must be **reviewed and merged** by a localization TPM to expose the strings to localizers in Pontoon (see [Adding projects](adding_projects.md) for more details on the automation used).
+
+It’s also possible to **manually** trigger a string import (`import_strings.yml`) from the GitHub `Actions` section of either of the repositories. Manual string imports are useful when developers land time-sensitive strings (like for an upcoming release), when updates or fixes in the code need to be pulled in before the next scheduled import, or in cases where a different import type could be useful (see [other types below](#alternative-import-types)). Manual imports create a PR as normal, and need TPM review as well.
 
 Using [Firefox for iOS](https://github.com/mozilla-l10n/firefoxios-l10n/tree/main/en-US) as an example, and assuming the default `standard` type is used, the workflow follows 4 main steps:
 
@@ -15,7 +35,7 @@ Using [Firefox for iOS](https://github.com/mozilla-l10n/firefoxios-l10n/tree/mai
 
 ### Linter checks
 
-The l10n repo has a linter in place that checks reference strings for common errors. It runs whenever a PR touches the `en-US` folder, and identifies errors such as misused quote or ellipsis characters, or hard-coded brand names. It's possible to add exceptions in the corresponding [JSON file](https://github.com/mozilla-l10n/firefoxios-l10n/blob/main/.github/scripts/linter_config.json). The linter also runs on the [product repository side](https://github.com/mozilla-mobile/firefox-ios/blob/main/.github/workflows/firefox-ios-l10n-linter.yml), for both Firefox and Focus, and it allows [exceptions](https://github.com/mozilla-mobile/firefox-ios/tree/main/.github/l10n) there too.
+The l10n repo has a linter in place that checks reference strings for common errors. It runs whenever a PR touches the `en-US` folder, and identifies errors such as misused quote or ellipsis characters, or hard-coded brand names. It’s possible to add exceptions in the corresponding [JSON file](https://github.com/mozilla-l10n/firefoxios-l10n/blob/main/.github/scripts/linter_config.json). The linter also runs on the [product repository side](https://github.com/mozilla-mobile/firefox-ios/blob/main/.github/workflows/firefox-ios-l10n-linter.yml), for both Firefox and Focus, and it allows [exceptions](https://github.com/mozilla-mobile/firefox-ios/tree/main/.github/l10n) there too.
 
 ### String changes
 
@@ -87,12 +107,12 @@ First open the [code repository page](https://github.com/mozilla-mobile/firefox-
 
 If there are no PRs associated with the string, instead click on the search results appearing to the right of the "Filter by" selector. Choose the file ending with `/Strings.swift`, to open up (in this case) [this file](https://github.com/mozilla-mobile/firefox-ios/blob/4bba2a088f0e5795dca89c10b3194dd97f3c2621/Client/Frontend/Strings.swift#L250). Then use the `Blame` [link](https://github.com/mozilla-mobile/firefox-ios/blame/4bba2a088f0e5795dca89c10b3194dd97f3c2621/Client/Frontend/Strings.swift#L250) on the top left. Then on the left, you will see the GitHub PR that introduced the string and its author.
 
-If the search doesn't return the expected string (which is common), you can manually locate it in the `/Strings.swift` file ([example](https://github.com/mozilla-mobile/firefox-ios/blob/main/firefox-ios/Shared/Strings.swift) with Firefox for iOS), and click `Blame` on the top left.
+If the search doesn’t return the expected string (which is common), you can manually locate it in the `/Strings.swift` file ([example](https://github.com/mozilla-mobile/firefox-ios/blob/main/firefox-ios/Shared/Strings.swift) with Firefox for iOS), and click `Blame` on the top left.
 
 You can then contact the author or tag them in either the original source PR, or the new strings PR, to explain the issue and request a fix.
 
 ## Wrapping up the review
 
-When import PRs look clean and strings look ready for exposure to localizers, you can approve the PR and then merge it.
+If the import PR look clean and strings look ready for exposure to localizers, you can approve the PR and then merge it.
 
-New strings should automatically appear in their respective Pontoon projects ([Firefox for iOS](https://pontoon.mozilla.org/projects/firefox-for-ios/) and [Focus for iOS](https://pontoon.mozilla.org/projects/focus-for-ios/)) but it’s always a good idea to double-check all strings land and they look as expected. You can also manually start [sync](https://pontoon.mozilla.org/sync/) for the project.
+New strings should automatically appear in their respective Pontoon projects ([Firefox for iOS](https://pontoon.mozilla.org/projects/firefox-for-ios/) and [Focus for iOS](https://pontoon.mozilla.org/projects/focus-for-ios/)) but it’s always a good idea to double-check all strings land and they look as expected. You can also manually run a [sync](https://pontoon.mozilla.org/sync/) for the project.
